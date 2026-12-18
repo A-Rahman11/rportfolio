@@ -1,0 +1,876 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Muhammad Abdur Rahman | Software Engineering Portfolio</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --bg-secondary: #1e293b;
+      --text: #f8fafc;
+      --text-muted: #94a3b8;
+      --accent: #ef4444;
+      --accent-hover: #dc2626;
+      --border: #334155;
+      --card-bg: #1e293b;
+    }
+
+    [data-theme="light"] {
+      --bg: #f8fafc;
+      --bg-secondary: #ffffff;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --accent: #dc2626;
+      --accent-hover: #b91c1c;
+      --border: #e2e8f0;
+      --card-bg: #ffffff;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      transition: background-color 0.3s ease, color 0.3s ease;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    /* Navigation */
+    nav {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      background-color: rgba(15, 23, 42, 0.85);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      z-index: 1000;
+      transition: background-color 0.3s ease, border-color 0.3s ease;
+    }
+
+    [data-theme="light"] nav {
+      background-color: rgba(248, 250, 252, 0.85);
+    }
+
+    .nav-container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 1rem 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      font-size: 1.25rem;
+      font-weight: 700;
+      letter-spacing: -0.5px;
+    }
+
+    .logo span {
+      color: var(--accent);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 2rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-size: 0.95rem;
+      color: var(--text-muted);
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover {
+      color: var(--accent);
+    }
+
+    .theme-btn {
+      background: none;
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 0.4rem 0.75rem;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 0.85rem;
+      transition: border-color 0.2s, color 0.2s;
+    }
+
+    .theme-btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    /* Main Container */
+    main {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 1.5rem;
+    }
+
+    section {
+      padding: 6rem 0 3rem;
+    }
+
+    .section-title {
+      font-size: 1.85rem;
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .section-title::after {
+      content: '';
+      height: 1px;
+      flex: 1;
+      max-width: 200px;
+      background-color: var(--border);
+    }
+
+    .section-subtitle {
+      color: var(--text-muted);
+      margin-bottom: 2.5rem;
+      font-size: 1rem;
+    }
+
+    /* Hero Section */
+    .hero {
+      min-height: 92vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding-top: 5rem;
+    }
+
+    .hero-tag {
+      color: var(--accent);
+      font-size: 0.95rem;
+      font-weight: 600;
+      margin-bottom: 1rem;
+      letter-spacing: 0.5px;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.5rem, 6vw, 4rem);
+      font-weight: 800;
+      line-height: 1.1;
+      letter-spacing: -1px;
+      margin-bottom: 1rem;
+    }
+
+    .hero h2 {
+      font-size: clamp(1.25rem, 3vw, 2rem);
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-bottom: 1.5rem;
+    }
+
+    .hero p {
+      max-width: 600px;
+      color: var(--text-muted);
+      font-size: 1.05rem;
+      margin-bottom: 2.5rem;
+    }
+
+    .hero-buttons {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      padding: 0.75rem 1.5rem;
+      border-radius: 6px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      display: inline-block;
+    }
+
+    .btn-primary {
+      background-color: var(--accent);
+      color: #ffffff;
+      border: 1px solid var(--accent);
+    }
+
+    .btn-primary:hover {
+      background-color: var(--accent-hover);
+      border-color: var(--accent-hover);
+      transform: translateY(-2px);
+    }
+
+    .btn-outline {
+      background-color: transparent;
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      transform: translateY(-2px);
+    }
+
+    /* About Grid */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr;
+      gap: 3rem;
+      align-items: start;
+    }
+
+    .about-text p {
+      color: var(--text-muted);
+      margin-bottom: 1.25rem;
+    }
+
+    .info-card {
+      background-color: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 1.5rem;
+    }
+
+    .info-item {
+      padding: 0.75rem 0;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.9rem;
+    }
+
+    .info-item:last-child {
+      border-bottom: none;
+    }
+
+    .info-label {
+      color: var(--text-muted);
+    }
+
+    .info-value {
+      font-weight: 600;
+      text-align: right;
+    }
+
+    /* Skills */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .skill-category {
+      background-color: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 1.5rem;
+      transition: transform 0.2s, border-color 0.2s;
+    }
+
+    .skill-category:hover {
+      transform: translateY(-3px);
+      border-color: var(--accent);
+    }
+
+    .skill-category h3 {
+      font-size: 1.05rem;
+      margin-bottom: 1rem;
+      color: var(--text);
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .tag {
+      font-size: 0.8rem;
+      padding: 0.3rem 0.65rem;
+      border-radius: 4px;
+      background-color: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+    }
+
+    /* Filter Bar */
+    .filter-bar {
+      display: flex;
+      gap: 0.75rem;
+      margin-bottom: 2rem;
+      flex-wrap: wrap;
+    }
+
+    .filter-btn {
+      background-color: transparent;
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      padding: 0.45rem 1rem;
+      border-radius: 6px;
+      font-size: 0.85rem;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .filter-btn.active,
+    .filter-btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      background-color: rgba(239, 68, 68, 0.08);
+    }
+
+    /* Projects Grid */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .project-card {
+      background-color: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 1.75rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.25s ease, border-color 0.25s ease;
+    }
+
+    .project-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--accent);
+    }
+
+    .project-card.hidden {
+      display: none;
+    }
+
+    .project-type {
+      font-size: 0.75rem;
+      color: var(--accent);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 0.5rem;
+    }
+
+    .project-card h3 {
+      font-size: 1.2rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .project-card p {
+      color: var(--text-muted);
+      font-size: 0.92rem;
+      margin-bottom: 1.5rem;
+    }
+
+    /* Timeline / Achievements */
+    .timeline {
+      display: grid;
+      gap: 1.25rem;
+    }
+
+    .timeline-item {
+      background-color: var(--card-bg);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--accent);
+      border-radius: 6px;
+      padding: 1.25rem 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .timeline-item h3 {
+      font-size: 1.05rem;
+      margin-bottom: 0.25rem;
+    }
+
+    .timeline-item p {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    .badge {
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 0.35rem 0.75rem;
+      border-radius: 999px;
+      border: 1px solid var(--accent);
+      color: var(--accent);
+      white-space: nowrap;
+    }
+
+    /* Contact Form */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      gap: 3rem;
+      align-items: start;
+    }
+
+    .contact-form {
+      background-color: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 2rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-bottom: 0.4rem;
+    }
+
+    .form-group input,
+    .form-group textarea {
+      width: 100%;
+      padding: 0.7rem 0.9rem;
+      background-color: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      color: var(--text);
+      font-size: 0.95rem;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    .form-group input:focus,
+    .form-group textarea:focus {
+      border-color: var(--accent);
+    }
+
+    .form-status {
+      font-size: 0.9rem;
+      color: var(--accent);
+      display: none;
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border);
+      text-align: center;
+      padding: 2rem 1.5rem;
+      margin-top: 4rem;
+      color: var(--text-muted);
+      font-size: 0.85rem;
+    }
+
+    /* Scroll Reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .nav-links {
+        gap: 1rem;
+      }
+      .nav-links li:not(:last-child) {
+        display: none;
+      }
+      .about-grid,
+      .contact-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navigation -->
+  <nav>
+    <div class="nav-container">
+      <a href="#home" class="logo">Abdur Rahman<span>.</span></a>
+      <ul class="nav-links">
+        <li><a href="#about">About</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#achievements">Programs</a></li>
+        <li><a href="#contact">Contact</a></li>
+        <li><button class="theme-btn" id="themeToggle" aria-label="Toggle Theme">Light Mode</button></li>
+      </ul>
+    </div>
+  </nav>
+
+  <main>
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+      <p class="hero-tag">Hello, I'm</p>
+      <h1>Muhammad Abdur Rahman</h1>
+      <h2 id="typingText">Software Engineering Student</h2>
+      <p>
+        I'm a BS Software Engineering student at COMSATS University Islamabad, Abbottabad Campus. 
+        I build reliable software, explore machine learning and AI, and enjoy turning clean architecture 
+        into practical applications.
+      </p>
+      <div class="hero-buttons">
+        <a href="#projects" class="btn btn-primary">View My Work</a>
+        <a href="#contact" class="btn btn-outline">Get In Touch</a>
+      </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="reveal">
+      <h2 class="section-title">About Me</h2>
+      <p class="section-subtitle">A quick overview of my academic background and technical focus.</p>
+      <div class="about-grid">
+        <div class="about-text">
+          <p>
+            I am currently pursuing my <strong>Bachelor of Science in Software Engineering</strong> at 
+            <strong>COMSATS University Islamabad, Abbottabad Campus</strong> (Reg: SP24-BSE-132). My coursework 
+            covers Software Design and Architecture, Software Quality Assurance, Machine Learning, Linear Algebra, 
+            Data Structures, Web Technologies, and Mobile Application Development.
+          </p>
+          <p>
+            Beyond university, I actively participate in national technical training programs focused on 
+            Artificial Intelligence, cybersecurity, and freelancing. I enjoy working across multiple stacks—from 
+            Java and Python to Flutter and JavaScript—while continuously refining my problem-solving and 
+            system design skills.
+          </p>
+        </div>
+        <div class="info-card">
+          <div class="info-item">
+            <span class="info-label">Location</span>
+            <span class="info-value">Abbottabad, Pakistan</span>
+          </div>
+          <div class="info-item">
+            <span class="info-label">Degree</span>
+            <span class="info-value">BS Software Engineering</span>
+          </div>
+          <div class="info-item">
+            <span class="info-label">University</span>
+            <span class="info-value">COMSATS Abbottabad</span>
+          </div>
+          <div class="info-item">
+            <span class="info-label">Age</span>
+            <span class="info-value">21</span>
+          </div>
+          <div class="info-item">
+            <span class="info-label">Focus Areas</span>
+            <span class="info-value">AI, QA &amp; Full-Stack</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills" class="reveal">
+      <h2 class="section-title">Technical Skills</h2>
+      <p class="section-subtitle">Languages, frameworks, and tools I work with.</p>
+      <div class="skills-grid">
+        <div class="skill-category">
+          <h3>Programming Languages</h3>
+          <div class="tags">
+            <span class="tag">Python</span>
+            <span class="tag">Java</span>
+            <span class="tag">JavaScript</span>
+            <span class="tag">C</span>
+          </div>
+        </div>
+        <div class="skill-category">
+          <h3>App &amp; Web Development</h3>
+          <div class="tags">
+            <span class="tag">Flutter</span>
+            <span class="tag">HTML / CSS</span>
+            <span class="tag">Web Technologies</span>
+            <span class="tag">Unity</span>
+          </div>
+        </div>
+        <div class="skill-category">
+          <h3>Software Engineering</h3>
+          <div class="tags">
+            <span class="tag">Design Patterns</span>
+            <span class="tag">Software QA</span>
+            <span class="tag">Jira</span>
+            <span class="tag">UML Modeling</span>
+          </div>
+        </div>
+        <div class="skill-category">
+          <h3>AI, Data &amp; Tools</h3>
+          <div class="tags">
+            <span class="tag">Machine Learning</span>
+            <span class="tag">Linear Algebra</span>
+            <span class="tag">IntelliJ IDEA</span>
+            <span class="tag">DemoQA Testing</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" class="reveal">
+      <h2 class="section-title">Featured Projects</h2>
+      <p class="section-subtitle">Selected academic assignments and technical labs.</p>
+
+      <div class="filter-bar">
+        <button class="filter-btn active" data-filter="all">All</button>
+        <button class="filter-btn" data-filter="qa">QA &amp; Testing</button>
+        <button class="filter-btn" data-filter="ml">AI &amp; ML</button>
+      </div>
+
+      <div class="projects-grid">
+        <div class="project-card" data-category="qa">
+          <div>
+            <div class="project-type">Software Quality Assurance</div>
+            <h3>DemoQA Bug Identification &amp; Jira Logging</h3>
+            <p>
+              Executed functional testing on the DemoQA platform to identify defects, document reproduction steps, 
+              assign severity/priority, and log structured bug reports inside Jira.
+            </p>
+          </div>
+          <div class="tags">
+            <span class="tag">Jira</span>
+            <span class="tag">Manual Testing</span>
+            <span class="tag">Bug Tracking</span>
+          </div>
+        </div>
+
+        <div class="project-card" data-category="ml">
+          <div>
+            <div class="project-type">Machine Learning</div>
+            <h3>Numerical Scripts &amp; Clustering Labs</h3>
+            <p>
+              Implemented Python scripts and analytical work covering machine learning fundamentals, 
+              distance matrices, hierarchical clustering dendrograms, k-means, DBSCAN, and PCA.
+            </p>
+          </div>
+          <div class="tags">
+            <span class="tag">Python</span>
+            <span class="tag">Clustering</span>
+            <span class="tag">Linear Algebra</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Achievements & Programs Section -->
+    <section id="achievements" class="reveal">
+      <h2 class="section-title">Programs &amp; Achievements</h2>
+      <p class="section-subtitle">Certifications, enrollments, and academic milestones.</p>
+      <div class="timeline">
+        <div class="timeline-item">
+          <div>
+            <h3>Punjab Artificial Intelligence &amp; Cybersecurity Initiative (PACI)</h3>
+            <p>Enrolled in an 18-month structured Artificial Intelligence program.</p>
+          </div>
+          <span class="badge">2026 – Ongoing</span>
+        </div>
+
+        <div class="timeline-item">
+          <div>
+            <h3>Kamyab Freelancer Program (KFP)</h3>
+            <p>Active student in the 18-month structured freelancing and technical learning path.</p>
+          </div>
+          <span class="badge">2026 – Ongoing</span>
+        </div>
+
+        <div class="timeline-item">
+          <div>
+            <h3>Government of Punjab eSkills Training Program</h3>
+            <p>Completed registration for advanced digital and technical skills training.</p>
+          </div>
+          <span class="badge">July 2026</span>
+        </div>
+
+        <div class="timeline-item">
+          <div>
+            <h3>Nationwide Virtual &amp; Technical Training Initiative (NVTTI)</h3>
+            <p>Passed the official admission test with a strong academic ranking.</p>
+          </div>
+          <span class="badge">Score: 93%</span>
+        </div>
+
+        <div class="timeline-item">
+          <div>
+            <h3>Honhaar Jawan Program</h3>
+            <p>Completed the final examination with distinction.</p>
+          </div>
+          <span class="badge">Score: 96.7%</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="reveal">
+      <h2 class="section-title">Get In Touch</h2>
+      <p class="section-subtitle">Open to collaborating on software projects, AI coursework, and freelance work.</p>
+      <div class="contact-grid">
+        <div>
+          <p style="color: var(--text-muted); margin-bottom: 1.5rem;">
+            Whether you want to discuss a Software Engineering project, QA testing, or an AI collaboration, 
+            feel free to send a message or connect via social handles.
+          </p>
+          <div class="info-card">
+            <div class="info-item">
+              <span class="info-label">Location</span>
+              <span class="info-value">Abbottabad, Pakistan</span>
+            </div>
+            <div class="info-item">
+              <span class="info-label">Facebook / Instagram</span>
+              <span class="info-value">@abdurrahman</span>
+            </div>
+            <div class="info-item">
+              <span class="info-label">University ID</span>
+              <span class="info-value">SP24-BSE-132</span>
+            </div>
+          </div>
+        </div>
+
+        <form class="contact-form" id="contactForm">
+          <div class="form-group">
+            <label for="name">Your Name</label>
+            <input type="text" id="name" placeholder="Enter your name" required />
+          </div>
+          <div class="form-group">
+            <label for="email">Your Email</label>
+            <input type="email" id="email" placeholder="you@example.com" required />
+          </div>
+          <div class="form-group">
+            <label for="message">Message</label>
+            <textarea id="message" rows="4" placeholder="Write your message..." required></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary">Send Message</button>
+          <p class="form-status" id="formStatus">Thanks for reaching out! Your message has been noted (demo form).</p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 Muhammad Abdur Rahman. Built with clean HTML, CSS &amp; JavaScript.</p>
+  </footer>
+
+  <script>
+    // 1. Dark / Light Theme Toggle
+    const themeToggle = document.getElementById('themeToggle');
+    const htmlEl = document.documentElement;
+
+    themeToggle.addEventListener('click', () => {
+      const currentTheme = htmlEl.getAttribute('data-theme');
+      if (currentTheme === 'light') {
+        htmlEl.removeAttribute('data-theme');
+        themeToggle.textContent = 'Light Mode';
+      } else {
+        htmlEl.setAttribute('data-theme', 'light');
+        themeToggle.textContent = 'Dark Mode';
+      }
+    });
+
+    // 2. Typing Effect in Hero
+    const roles = [
+      'Software Engineering Student',
+      'AI & Machine Learning Enthusiast',
+      'Java, Python & Flutter Developer',
+      'Software QA & Architecture Learner'
+    ];
+    let roleIndex = 0;
+    let charIndex = 0;
+    let isDeleting = false;
+    const typingEl = document.getElementById('typingText');
+
+    function typeLoop() {
+      const current = roles[roleIndex];
+      if (isDeleting) {
+        typingEl.textContent = current.substring(0, charIndex--);
+      } else {
+        typingEl.textContent = current.substring(0, charIndex++);
+      }
+
+      let speed = isDeleting ? 45 : 85;
+
+      if (!isDeleting && charIndex === current.length + 1) {
+        speed = 1600;
+        isDeleting = true;
+      } else if (isDeleting && charIndex < 0) {
+        isDeleting = false;
+        roleIndex = (roleIndex + 1) % roles.length;
+        charIndex = 0;
+        speed = 400;
+      }
+      setTimeout(typeLoop, speed);
+    }
+    typeLoop();
+
+    // 3. Project Filter
+    const filterBtns = document.querySelectorAll('.filter-btn');
+    const projectCards = document.querySelectorAll('.project-card');
+
+    filterBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        filterBtns.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const filter = btn.getAttribute('data-filter');
+
+        projectCards.forEach(card => {
+          if (filter === 'all' || card.getAttribute('data-category') === filter) {
+            card.classList.remove('hidden');
+          } else {
+            card.classList.add('hidden');
+          }
+        });
+      });
+    });
+
+    // 4. Scroll Reveal Animation
+    const reveals = document.querySelectorAll('.reveal');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, { threshold: 0.12 });
+
+    reveals.forEach(section => observer.observe(section));
+
+    // 5. Demo Contact Form Submission
+    const contactForm = document.getElementById('contactForm');
+    const formStatus = document.getElementById('formStatus');
+
+    contactForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      formStatus.style.display = 'block';
+      contactForm.reset();
+      setTimeout(() => {
+        formStatus.style.display = 'none';
+      }, 4000);
+    });
+  </script>
+</body>
+</html>
